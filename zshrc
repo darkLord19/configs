@@ -2,7 +2,7 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH="~/.oh-my-zsh"
+export ZSH=~/.oh-my-zsh
 
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-zsh is loaded.
@@ -108,8 +108,7 @@ ex ()
 }
 
 export GOPATH=$HOME/go
-export GOROOT=/usr/lib/go
-export PATH=$HOME/Sysorg/Scripts:$HOME/.local/bin:$GOPATH/bin:$HOME/wps-office/:$PATH
+export PATH=$HOME/Sysorg/Scripts:$HOME/.local/bin:$GOPATH/bin:$HOME/wps-office/:/opt/homebrew/opt/gnu-tar/libexec/gnubin:$PATH
 export ANDROID_HOME=$HOME/Android
 setopt INC_APPEND_HISTORY
 
@@ -174,6 +173,9 @@ play_random() {
 	vlc --LZ $1
 }
 
+HISTSIZE=10000000
+SAVEHIST=10000000
+
 # git aliases
 alias push="git push"
 alias pull="git pull"
@@ -185,3 +187,13 @@ alias gyb="gl && yarn && yarn build"
 alias gcla="git submodule foreach 'git checkout launchpad || :'"
 alias gcll="git submodule foreach 'git pull || :'"
 alias gclal="git submodule foreach 'git checkout launchpad || :' && git submodule foreach 'git pull || :'"
+
+alias code="codium"
+
+# pnpm
+export PNPM_HOME="/Users/darklord/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
